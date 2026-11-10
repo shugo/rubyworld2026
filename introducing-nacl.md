@@ -145,6 +145,13 @@ p results
 * `&&`や`||`の再定義
 * `obj.:foo` (メソッドオジェクト)
 
+# Cog
+
+* パッケージ(歯車)
+* bezel: Webアプリケーションフレームワーク
+* rotor: Functional-Relational Mapper
+* divider: ジョブキュー
+
 # スモウルビープログラミング甲子園
 
 ![](koshien.png){:relative_width='100'}
