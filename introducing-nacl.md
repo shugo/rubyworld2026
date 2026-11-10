@@ -35,3 +35,116 @@ allotted_time
 # OSSに関わる主なメンバー
 
 ![](members.png){:relative_width='100'}
+
+# Rubyアソシエーション
+
+* 一般財団法人Rubyアソシエーション
+* Rubyの普及・発展のために設立
+* まつもとさんが理事長、前田が事務局長
+* NaClはPlatinumスポンサーとして協賛
+
+# RubyGems.org Supporters
+
+* RubyGems.orgの運営及び開発支援金
+* RubyGems.orgはRuby Centralが運営・開発
+* Rubyアソシエーション経由で寄付
+
+# イベント協賛
+
+| RubyKaigi 2026 | PicoRubyKaigi 2026 |
+| 関ケ原Ruby会議01 | 中高生Rubyプロコン |
+| 松江Ruby会議12 |  |
+| 関西Ruby会明09 |  |
+
+# Kaigi on Rails 2026
+
+* まつもとさんの基調講演『I Want Both』
+  * 開発効率 & 実行効率
+  * CRuby(インタプリタ/JIT) & Spinel(AOTコンパイラ)
+
+# KaigiEffect
+
+* プログラミング言語Quarz
+  * https://quarz.dev/
+
+# Quarzの特徴
+
+* インタプリタ & コンパイラ
+* Ruby風の静的型付言語(Crystal/Shiika)
+* immutable
+* 軽量タスク
+
+# 名前の由来
+
+* 石英(Quartzはかぶったのでtを削除)
+* 相転移
+  * α石英とβ石英
+  * インタプリタとコンパイラ
+
+# インタプリタ & コンパイラ
+
+* `quarz run`でインタプリタ実行
+* `quarz build`でAOTコンパイル
+
+# 静的型付言語
+
+```ruby
+class Account
+  @id: Int                  # immutable field
+  var @balance: Int = 0     # mutable field
+  attr_reader :id, :balance
+
+  def deposit(amount: Int)
+    raise ArgumentError, "amount must be positive" unless amount > 0
+    @balance += amount
+  end
+end
+```
+
+# immutable
+
+* String, Array, Hashなどがimmutable
+
+```ruby
+xs = [1, 2, 3]
+ys = xs.push(4)  # a new array; xs is unchanged
+xs.push!(4)      # a shorthand for xs = xs.push(4)
+```
+
+* 参照カウントが1ならその場で更新
+
+# コンパイル時のメタプログラミング
+
+```ruby
+abstract class Model
+  static def self.has_many[T <: Model](target: Type[T])
+    fk = target.field("#{name.downcase}_id".to_sym) ||
+         raise "#{target.name} has no foreign key to #{name}"
+    table = "#{target.name.downcase}s"
+    def_method("#{table}_sql".to_sym) do -> String
+      "SELECT * FROM #{table} WHERE #{fk.name} = #{id}"
+    end
+  end
+end
+```
+
+# 軽量タスク
+
+```ruby
+results = Task.scope do |scope|
+  tasks = (1..4).map { |n| scope.spawn { ... } }
+  tasks.map(&:await)
+end
+p results
+```
+
+# Rubyでボツになったアイデアを導入
+
+* `:=`によるローカル変数の宣言
+* Scala風のfor comprehension
+* `&&`や`||`の再定義
+* `obj.:foo` (メソッドオジェクト)
+
+# スモウルビープログラミング甲子園
+
+![](koshien.png){:relative_width='100'}
