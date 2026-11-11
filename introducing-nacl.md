@@ -138,7 +138,7 @@ end
 p results
 ```
 
-# Rubyでボツになったアイデアを導入
+# Rubyでボツになったアイデア
 
 * `:=`によるローカル変数の宣言
 * Scala風のfor comprehension
@@ -151,6 +151,11 @@ p results
 * bezel: Webアプリケーションフレームワーク
 * rotor: Functional-Relational Mapper
 * divider: ジョブキュー
+
+# AIで全部作ればいいという論調
+
+* 大変なのでおすすめはしない
+* Rubyのエコシステムはよくできている
 
 # スモウルビープログラミング甲子園
 
