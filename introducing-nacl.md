@@ -47,14 +47,14 @@ allotted_time
 
 * RubyGems.orgの運営及び開発支援金
 * RubyGems.orgはRuby Centralが運営・開発
-* Rubyアソシエーション経由で寄付
+* Rubyアソシエーション経由で協賛
 
 # イベント協賛
 
-| RubyKaigi 2026 | PicoRubyKaigi 2026 |
-| 関ケ原Ruby会議01 | 中高生Rubyプロコン |
-| 松江Ruby会議12 |  |
-| 関西Ruby会明09 |  |
+| RubyKaigi 2026 | 関西Ruby会議09 |
+| 関ケ原Ruby会議01 | PicoRubyKaigi 2026 |
+| 松江Ruby会議12 | RubyWorld 2026 |
+| Redmine Japan vol5 | 中高生Rubyプログラミングコンテスト |
 
 # Kaigi on Rails 2026
 
@@ -65,21 +65,23 @@ allotted_time
 # KaigiEffect
 
 * プログラミング言語Quarz
-  * https://quarz.dev/
+  * https://quarz.dev
+
+![](qr_social_nacl.png){:relative_height='80'}
+
+# 名前の由来
+
+* Quartz(石英) → Quarz
+* 相転移
+  * α石英とβ石英
+  * インタプリタとコンパイラ
 
 # Quarzの特徴
 
 * インタプリタ & コンパイラ
 * Ruby風の静的型付言語(Crystal/Shiika)
-* immutable
+* 不変データ
 * 軽量タスク
-
-# 名前の由来
-
-* 石英(Quartzはかぶったのでtを削除)
-* 相転移
-  * α石英とβ石英
-  * インタプリタとコンパイラ
 
 # インタプリタ & コンパイラ
 
@@ -101,17 +103,29 @@ class Account
 end
 ```
 
-# immutable
+# 不変データ
 
-* String, Array, Hashなどがimmutable
+* Array, Hash, Stringなどがimmutable
 
 ```ruby
 xs = [1, 2, 3]
-ys = xs.push(4)  # a new array; xs is unchanged
 xs.push!(4)      # a shorthand for xs = xs.push(4)
+ys = xs.push(5)  # a new array; xs is unchanged
 ```
 
-* 参照カウントが1ならその場で更新
+* 参照が一意なら破壊的に更新
+
+# 軽量タスク
+
+```ruby
+results = Task.scope { |scope|
+  tasks = (1..4).map { |n| scope.spawn { ... } }
+  tasks.map(&:await)
+}
+```
+
+* タスク間では不変データのみ共有
+  * ChannelやAtomでやり取り
 
 # コンパイル時のメタプログラミング
 
@@ -128,33 +142,30 @@ abstract class Model
 end
 ```
 
-# 軽量タスク
-
-```ruby
-results = Task.scope do |scope|
-  tasks = (1..4).map { |n| scope.spawn { ... } }
-  tasks.map(&:await)
-end
-p results
-```
-
-# Rubyでボツになったアイデア
+# Rubyでボツになったアイデアの採用
 
 * `:=`によるローカル変数の宣言
 * Scala風のfor comprehension
 * `&&`や`||`の再定義
 * `obj.:foo` (メソッドオジェクト)
 
-# Cog
+# Cog(歯車)
 
-* パッケージ(歯車)
+* パッケージ(Rubyでいうgem)
 * bezel: Webアプリケーションフレームワーク
 * rotor: Functional-Relational Mapper
 * divider: ジョブキュー
 
+# 本番運用
+
+* Fediverseアカウント
+  * https://social.netlab.jp/@info
+
+![](qr_social_nacl.png){:relative_height='80'}
+
 # AIで全部作ればいいという論調
 
-* 大変なのでおすすめはしない
+* AIを使っても大変なのでおすすめはしない
 * Rubyのエコシステムはよくできている
 
 # スモウルビープログラミング甲子園
