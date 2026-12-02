@@ -67,7 +67,7 @@ allotted_time
 * プログラミング言語Quarz
   * https://quarz.dev
 
-![](qr_social_nacl.png){:relative_height='80'}
+![](qr_quarz.png){:relative_height='80'}
 
 # 名前の由来
 
