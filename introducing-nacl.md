@@ -92,9 +92,10 @@ allotted_time
 
 ```ruby
 class Account
-  @id: Int                  # immutable field
-  var @balance: Int = 0     # mutable field
+  var @balance: Int = 0
   attr_reader :id, :balance
+
+  def initialize(@id: Int); end
 
   def deposit(amount: Int)
     raise ArgumentError, "amount must be positive" unless amount > 0
